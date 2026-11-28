@@ -1,0 +1,97 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8"/><title>Chellow | Solving A kWh Discrepancy For An Unmetered Supply</title>
+
+    <meta name="description" content="">
+        <link rel="alternate" type="application/atom+xml" title="Atom" href="https://www.chellow.org/atom.xml">
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="generator" content="Zola 0.16"/> 
+    <link rel="stylesheet" type="text/css" href="/combine.css"/>
+    <link rel="stylesheet" type="text/css" href="/custom.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/photoswipe.css"/>
+    <link rel="stylesheet" type="text/css" href="/chellow.css"/>
+
+    <link rel="canonical" href="https://www.chellow.org/blog/2026-11-28/"/>
+    <script data-goatcounter="https://tlocke.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+    
+
+
+    <nav class="">
+    <a href="https://www.chellow.org" class="item "><div>Chellow</div></a>
+    
+    <div class="dropdown">
+        <a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;features&#x2F;" class="dropper">Features 
+        </a>
+      </div>
+    <a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;contribute&#x2F;" class="item"><div>Contribute</div></a>
+    <a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;contact&#x2F;" class="item"><div>Contact</div></a>
+    <div class="dropdown">
+        <a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;blog&#x2F;" class="dropper active">Blog 
+        </a>
+      </div>
+    
+  
+</nav>
+
+    
+<main class="page">
+  <h2>Solving A kWh Discrepancy For An Unmetered Supply</h2>
+  <p><em>2026-11-01</em></p>
+
+  <p>I was doing a bill check of the bills for a month, and an unmetered supply came
+up with this problem (with anonymised figures):</p>
+<p><img src="https://www.chellow.org/blog/2026-11-28/chellow_bill_check.png" alt="Screenshot Bill Check" /></p>
+<p>So not a big problem, but I decided to look into it because this customer has
+quite a few unmetered supplies, and there's no reason why they shouldn't be
+correct. So the rate is correct, but the problem lies with the kWh. Chellow uses
+the agreed annual consumption recorded on the connection agreement, which was
+150 kWh, so the virtual bill looks right. I raised the issue with the supplier:</p>
+<p><img src="https://www.chellow.org/blog/2026-11-28/chellow_raise_issue.png" alt="Screenshot Raise Issue" /></p>
+<p>And it turns out that this unmetered supply had been moved over to half-hourly
+data. The steps are:</p>
+<ul>
+<li>DNO has the role of UMSO and creates inventory for supply.</li>
+<li>Meter Operator has the role of Meter Administrator and creates the HH data.</li>
+<li>Data Collector distributes the HH data in the normal way.</li>
+</ul>
+<p>So the way forward was clear, we asked the data collector to provide HH data for
+all the unmetered supplies so that we could download it automatically in the
+same way as for normal HH supplies. I modified Chellow to say that if an
+unmetered supply had HH data channels, then HH data should be used instead of
+going by the connection agreement annual kWh. Following the change I ran the
+bill check again:</p>
+<p><img src="https://www.chellow.org/blog/2026-11-28/chellow_bill_check_correct.png" alt="Screenshot Bill Check Correct" /></p>
+<p>Good, so now the virtual bill created by Chellow agrees with the actual bill,
+but why is the kWh zero? The supplier was very helpful and explained that the
+kWh for each half-hour is calculated, and then rounded down, and for this supply
+it meant that every half-hour was zero.</p>
+<p>See you next time! ✨</p>
+
+</main>
+
+    <footer>
+    <div>
+        <div><a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;">Home</a></div><div><a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;about&#x2F;">About</a></div><div><a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;contact&#x2F;">Contact</a></div><div><a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;contribute&#x2F;">Contribute</a></div>
+    </div>
+
+    <div>
+	<p>
+	  <a href="/atom.xml">Atom Feed <img src="/feed-icon-28x28.e077f1f611f0.png"/></a>
+	</p>
+    </div>
+
+    <div>
+        <p>© Content under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC-BY-SA</a> licence</p>
+    </div>
+</footer>
+
+</body>
+
+</html>
