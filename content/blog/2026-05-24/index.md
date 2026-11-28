@@ -1,34 +1,33 @@
 +++
-title = "Getting a Connection Agreement Document"
-date = 2026-05-04T00:00Z
+title = "NESO Date Format Problem 🚨"
+date = 2026-05-24T00:00Z
 template = "blog_post.html"
 +++
 
-Last week I ran a bill check on the latest batch of bills from a supplier, and the DUoS availability
-charge was flagged up as a problem:
+Our bill checking system Chellow is continually automatically importing data
+from various sources, and occasionally one of those importers goes wrong and we
+get a 'red alert' 🚨 message. I saw this last week:
 
-![Screenshot Bill Check](screenshot_bill_check.png)
+![Screenshot Red Alert](screenshot_red_alert.png)
 
-You can see that in the actual bill from the supplier, the size of the connection is 200 kVA, but in
-Chellow we have it as 150 kVA. Which is correct? I had a look for the connection agreement (the
-contract between the DNO and the customer that states the size of the connection) but I couldn't
-find the document. Time to email the DNO and ask them to send us a copy of the agreement. In this
-case the DNO is 22, so looking up that DNO in Chellow gives us:
+Clicking on that link takes us to the NESO automatic importer page, which shows
+a log of what's going on:
 
-![Screenshot Email Address](screenshot_email_address.png)
+![Screenshot Log](screenshot_log.png)
 
-Right at the bottom you can see it gives the email address for connection agreement. National Grid
-were really prompt at getting back to me, and I opened up the document to find that the supplier was
-right, and the size of the connection really was 200 kVA. So it just remains for me to update the
-kVA in Chellow:
+The NESO Data Portal is very useful, containing a trove of essential energy
+data. Looking at the log, the importer failed when it was trying to import the
+TNUoS Triad tariffs. In particular it was trying to interpret the date
+'1/30/2026' as being the first day of the 30th month! Downloading the tariff
+file and looking at a couple of lines shows:
 
-![Screenshot kVA](screenshot_kva.png)
+- Final,2027,1/30/2026,14,South Western,14.130209,3.143391,0,17.2736
+- Draft,2027,19/12/2025,1,Northern Scotland,-44.360368,3.158116,0,0
 
-
-and then check the bill again:
-
-![Screenshot Correct](screenshot_correct.png)
-
-A nice column of green ticks!
+Those two dates 1/30/2026 and 19/12/2025 can't both have the same format,
+because there can't be the 30th month or the 19th month. I've written to NESO
+asking them to have a look at this and I got a prompt reply saying they'd fixed
+it and republished the data set, but to me it looks like the problem is still
+there. Let me know if you've run into the same problem.
 
 See you next time! ✨
