@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8"/><title>Chellow | MHHS: First Contact</title>
+
+    <meta name="description" content="">
+        <link rel="alternate" type="application/atom+xml" title="Atom" href="https://www.chellow.org/atom.xml">
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="generator" content="Zola 0.16"/> 
+    <link rel="stylesheet" type="text/css" href="/combine.css"/>
+    <link rel="stylesheet" type="text/css" href="/custom.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/photoswipe.css"/>
+    <link rel="stylesheet" type="text/css" href="/chellow.css"/>
+
+    <link rel="canonical" href="https://www.chellow.org/blog/2026-12-12/"/>
+    <script data-goatcounter="https://tlocke.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+    
+
+
+    <nav class="">
+    <a href="https://www.chellow.org" class="item "><div>Chellow</div></a>
+    
+    <div class="dropdown">
+        <a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;features&#x2F;" class="dropper">Features 
+        </a>
+      </div>
+    <a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;contribute&#x2F;" class="item"><div>Contribute</div></a>
+    <a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;contact&#x2F;" class="item"><div>Contact</div></a>
+    <div class="dropdown">
+        <a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;blog&#x2F;" class="dropper active">Blog 
+        </a>
+      </div>
+    
+  
+</nav>
+
+    
+<main class="page">
+  <h2>MHHS: First Contact</h2>
+  <p><em>2026-12-12</em></p>
+
+  <p>Every week I run a comparison report of the portfolio in Chellow against the
+industry data in ECOES. It'll tell us if an LLFC is different for example, or a
+meter serial number, and then we investigate the difference.</p>
+<p>This week the thing happened that I'd been expecting for a while: the report
+failed because some supplies had migrated to MHHS (Mandatory Half-Hourly
+Settlement). Looking at the CSV of the ECOES portfolio, it seemed that all MHHS
+supplies had a blank MTC. Okay so I made a tweak to Chellow to allow a null MTC
+for an era, and gave that the name MHHS:</p>
+<p><img src="https://www.chellow.org/blog/2026-12-12/chellow_mtc_mhhs.png" alt="Screenshot MTC MHHS" /></p>
+<p>When that's selected, the Profile Class and Standard Settlement Class don't
+need to be shown as they disappear with MHHS, so now the form for editing an era
+looks like:</p>
+<p><img src="https://www.chellow.org/blog/2026-12-12/chellow_mhhs_era_edit.png" alt="Screenshot MHHS Era Edit" /></p>
+<p>Now we can happily run the ECOES vs Chellow report and get a clear view of the
+differences, and also represent MHHS supplies correctly in Chellow.
+Incidentally, getting rid of MTC, PC and SSC is a good idea in my view. However,
+a new field Market Segment has now been introduced, but that's a subject for
+another time.</p>
+<p>See you next time! ✨</p>
+
+</main>
+
+    <footer>
+    <div>
+        <div><a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;">Home</a></div><div><a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;about&#x2F;">About</a></div><div><a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;contact&#x2F;">Contact</a></div><div><a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;contribute&#x2F;">Contribute</a></div>
+    </div>
+
+    <div>
+	<p>
+	  <a href="/atom.xml">Atom Feed <img src="/feed-icon-28x28.e077f1f611f0.png"/></a>
+	</p>
+    </div>
+
+    <div>
+        <p>© Content under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC-BY-SA</a> licence</p>
+    </div>
+</footer>
+
+</body>
+
+</html>

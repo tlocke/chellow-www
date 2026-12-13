@@ -1,0 +1,91 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8"/><title>Chellow | NESO Date Format Problem 🚨</title>
+
+    <meta name="description" content="">
+        <link rel="alternate" type="application/atom+xml" title="Atom" href="https://www.chellow.org/atom.xml">
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="generator" content="Zola 0.16"/> 
+    <link rel="stylesheet" type="text/css" href="/combine.css"/>
+    <link rel="stylesheet" type="text/css" href="/custom.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/photoswipe.css"/>
+    <link rel="stylesheet" type="text/css" href="/chellow.css"/>
+
+    <link rel="canonical" href="https://www.chellow.org/blog/2026-05-24/"/>
+    <script data-goatcounter="https://tlocke.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+    
+
+
+    <nav class="">
+    <a href="https://www.chellow.org" class="item "><div>Chellow</div></a>
+    
+    <div class="dropdown">
+        <a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;features&#x2F;" class="dropper">Features 
+        </a>
+      </div>
+    <a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;contribute&#x2F;" class="item"><div>Contribute</div></a>
+    <a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;contact&#x2F;" class="item"><div>Contact</div></a>
+    <div class="dropdown">
+        <a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;blog&#x2F;" class="dropper active">Blog 
+        </a>
+      </div>
+    
+  
+</nav>
+
+    
+<main class="page">
+  <h2>NESO Date Format Problem 🚨</h2>
+  <p><em>2026-05-24</em></p>
+
+  <p>Our bill checking system Chellow is continually automatically importing data
+from various sources, and occasionally one of those importers goes wrong and we
+get a 'red alert' 🚨 message. I saw this last week:</p>
+<p><img src="https://www.chellow.org/blog/2026-05-24/screenshot_red_alert.png" alt="Screenshot Red Alert" /></p>
+<p>Clicking on that link takes us to the NESO automatic importer page, which shows
+a log of what's going on:</p>
+<p><img src="https://www.chellow.org/blog/2026-05-24/screenshot_log.png" alt="Screenshot Log" /></p>
+<p>The NESO Data Portal is very useful, containing a trove of essential energy
+data. Looking at the log, the importer failed when it was trying to import the
+TNUoS Triad tariffs. In particular it was trying to interpret the date
+'1/30/2026' as being the first day of the 30th month! Downloading the tariff
+file and looking at a couple of lines shows:</p>
+<ul>
+<li>Final,2027,1/30/2026,14,South Western,14.130209,3.143391,0,17.2736</li>
+<li>Draft,2027,19/12/2025,1,Northern Scotland,-44.360368,3.158116,0,0</li>
+</ul>
+<p>Those two dates 1/30/2026 and 19/12/2025 can't both have the same format,
+because there can't be the 30th month or the 19th month. I've written to NESO
+asking them to have a look at this and I got a prompt reply saying they'd fixed
+it and republished the data set, but to me it looks like the problem is still
+there. Let me know if you've run into the same problem.</p>
+<p>See you next time! ✨</p>
+
+</main>
+
+    <footer>
+    <div>
+        <div><a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;">Home</a></div><div><a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;about&#x2F;">About</a></div><div><a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;contact&#x2F;">Contact</a></div><div><a href="https:&#x2F;&#x2F;www.chellow.org&#x2F;contribute&#x2F;">Contribute</a></div>
+    </div>
+
+    <div>
+	<p>
+	  <a href="/atom.xml">Atom Feed <img src="/feed-icon-28x28.e077f1f611f0.png"/></a>
+	</p>
+    </div>
+
+    <div>
+        <p>© Content under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC-BY-SA</a> licence</p>
+    </div>
+</footer>
+
+</body>
+
+</html>
